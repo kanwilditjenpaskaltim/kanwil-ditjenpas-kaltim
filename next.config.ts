@@ -1,13 +1,14 @@
 import type { NextConfig } from "next";
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
-const nextConfig: NextConfig = {
-  output: "export",
+export default function createNextConfig(phase: string): NextConfig {
+  const isDev = phase === PHASE_DEVELOPMENT_SERVER;
 
-  basePath: "/kanwil-ditjenpas-kaltim",
+  return {
+    ...(isDev ? {} : { output: "export" as const }),
 
-  images: {
-    unoptimized: true,
-  },
-};
-
-export default nextConfig;
+    images: {
+      unoptimized: true,
+    },
+  };
+}

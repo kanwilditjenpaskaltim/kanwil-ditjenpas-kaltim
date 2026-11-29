@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ai agent & local docs/scripts (tidak perlu masuk repo/deploy)
+/.agents/
+/skills-lock.json
+/plan.md
+/Pengembangan.md
+/berita-statik.md
+/test_login.js
+/src/middleware.ts.ready
+
+# os & temp
+Thumbs.db
+*.log

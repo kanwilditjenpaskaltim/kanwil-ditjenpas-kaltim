@@ -1,8 +1,8 @@
-import HeroSection from "@/features/public/components/HeroSection";
-import AboutSection from "@/features/public/components/AboutSection";
-import UPTSection from "@/features/public/components/UPTSection";
-import NewsSection from "@/features/public/components/NewsSection";
-import ComplaintSection from "@/features/public/components/ComplaintSection";
+import HeroSection from "@/components/public/HeroSection";
+import AboutSection from "@/components/public/AboutSection";
+import UPTSection from "@/components/public/UPTSection";
+import NewsSection from "@/components/public/NewsSection";
+import ComplaintSection from "@/components/public/ComplaintSection";
 
 export default function HomePage() {
   return (

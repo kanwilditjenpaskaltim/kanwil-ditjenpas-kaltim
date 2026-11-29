@@ -6,9 +6,11 @@ import { getNewsAPI } from "@/data/news";
 
 export async function generateStaticParams() {
   const newsList = await getNewsAPI();
-  return newsList.map((news) => ({
-    slug: news.slug,
-  }));
+  return newsList
+    .filter((news) => news.slug)
+    .map((news) => ({
+      slug: news.slug,
+    }));
 }
 
 export default async function BeritaDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -25,7 +27,7 @@ export default async function BeritaDetailPage({ params }: { params: Promise<{ s
   return (
     <main className="min-h-screen bg-[#F7F9FC] pb-24">
       {/* Hero Header */}
-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 bg-[#00223D] overflow-hidden">
+      <section className="relative pt-28 pb-12 sm:pt-32 sm:pb-16 md:pt-40 md:pb-20 bg-[#00223D] overflow-hidden">
         <div
           className="absolute inset-0 z-0 opacity-20"
           style={{
@@ -34,20 +36,20 @@ export default async function BeritaDetailPage({ params }: { params: Promise<{ s
           }}
         />
         <div className="container relative z-10">
-          <Link href="/berita" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors mb-8 font-medium">
+          <Link href="/berita" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors mb-5 md:mb-8 font-medium min-h-[44px] text-sm sm:text-base">
             <ChevronLeft size={20} /> Kembali ke Berita
           </Link>
 
           <div className="max-w-4xl">
-            <span className="px-4 py-1.5 bg-[#E8C84A] text-[#00223D] font-bold text-sm uppercase tracking-wider rounded-lg mb-6 inline-block">
+            <span className="px-3.5 py-1.5 bg-[#E8C84A] text-[#00223D] font-bold text-xs sm:text-sm uppercase tracking-wider rounded-lg mb-4 md:mb-6 inline-block">
               {news.category}
             </span>
-            <h1 className="text-2xl md:text-4xl lg:text-5xl font-extrabold text-white mb-6 leading-tight">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-4 md:mb-6 leading-tight">
               {news.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-4 md:gap-6 text-white/80 text-sm font-medium">
+            <div className="flex flex-wrap items-center gap-3 md:gap-6 text-white/80 text-xs sm:text-sm font-medium">
               <span className="flex items-center gap-2">
-                <Calendar size={18} className="text-[#E8C84A]" /> {news.date}
+                <Calendar size={16} className="text-[#E8C84A]" /> {news.date}
               </span>
               <span className="flex items-center gap-2">
                 Oleh <span className="font-bold text-white">{news.author || "Humas Kanwil Kaltim"}</span>
@@ -57,12 +59,12 @@ export default async function BeritaDetailPage({ params }: { params: Promise<{ s
         </div>
       </section>
 
-      <div className="container mt-[-20px] md:mt-[-40px] relative z-20">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
+      <div className="container mt-[-16px] md:mt-[-40px] relative z-20">
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-12">
           {/* Main Content */}
-          <div className="lg:col-span-8 space-y-8">
-            <div className="bg-white rounded-3xl p-6 md:p-12 shadow-xl border border-gray-100">
-              <div className="w-full aspect-video bg-gray-200 rounded-2xl mb-8 md:mb-10 relative overflow-hidden flex items-center justify-center">
+          <div className="lg:col-span-8 space-y-6 md:space-y-8">
+            <div className="bg-white rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-12 shadow-xl border border-gray-100">
+              <div className="w-full aspect-video bg-gray-200 rounded-xl md:rounded-2xl mb-6 md:mb-10 relative overflow-hidden flex items-center justify-center">
                 {news.content_image || news.thumb_image ? (
                   <img src={news.content_image || news.thumb_image} alt={news.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 ) : (
@@ -73,23 +75,23 @@ export default async function BeritaDetailPage({ params }: { params: Promise<{ s
               </div>
 
               <div
-                className="text-gray-700 leading-relaxed text-lg text-justify [&>p]:mb-6 [&>p]:text-gray-700"
-                dangerouslySetInnerHTML={{ __html: news.content }}
+                className="text-gray-700 leading-relaxed text-base sm:text-lg text-left sm:text-justify [&>p]:mb-5 md:[&>p]:mb-6 [&>p]:text-gray-700"
+                dangerouslySetInnerHTML={{ __html: (news as any).content || (news as any).excerpt || "Tidak ada konten." }}
               />
 
-              <div className="mt-12 pt-8 border-t border-gray-100 flex flex-wrap items-center justify-between gap-6">
-                <div className="flex items-center gap-4">
-                  <span className="font-semibold text-gray-700 flex items-center gap-2">
+              <div className="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4 md:gap-6">
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <span className="font-semibold text-sm sm:text-base text-gray-700 flex items-center gap-2">
                     <Share2 size={18} /> Bagikan:
                   </span>
                   <div className="flex gap-2">
-                    <button className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
+                    <button className="w-11 h-11 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors" aria-label="Salin tautan">
                       <Link2 size={18} />
                     </button>
-                    <button className="w-10 h-10 rounded-full bg-sky-50 text-sky-500 flex items-center justify-center hover:bg-sky-500 hover:text-white transition-colors">
+                    <button className="w-11 h-11 rounded-full bg-sky-50 text-sky-500 flex items-center justify-center hover:bg-sky-500 hover:text-white transition-colors" aria-label="Bagikan ke WhatsApp">
                       <MessageCircle size={18} />
                     </button>
-                    <button className="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-colors">
+                    <button className="w-11 h-11 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-colors" aria-label="Bagikan via Email">
                       <Mail size={18} />
                     </button>
                   </div>
@@ -99,18 +101,18 @@ export default async function BeritaDetailPage({ params }: { params: Promise<{ s
           </div>
 
           {/* Sidebar */}
-          <div className="lg:col-span-4 space-y-8">
-            <div className="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-gray-100 sticky top-24 md:top-32">
-              <h3 className="text-xl font-bold text-[#00223D] mb-6 flex items-center gap-3">
+          <div className="lg:col-span-4 space-y-6 md:space-y-8">
+            <div className="bg-white rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 shadow-xl border border-gray-100 lg:sticky lg:top-32">
+              <h3 className="text-lg sm:text-xl font-bold text-[#00223D] mb-5 md:mb-6 flex items-center gap-3">
                 <span className="w-1.5 h-6 bg-[#E8C84A] rounded-full inline-block" />
                 Berita Terkait
               </h3>
 
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 {relatedNews.map((relNews) => (
                   <Link href={`/berita/${relNews.slug}`} key={relNews.slug} className="group block">
-                    <div className="flex gap-4">
-                      <div className="w-24 h-24 rounded-xl bg-gray-200 shrink-0 relative overflow-hidden flex items-center justify-center">
+                    <div className="flex gap-3 sm:gap-4">
+                      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-gray-200 shrink-0 relative overflow-hidden flex items-center justify-center">
                         {relNews.thumb_image ? (
                           <img src={relNews.thumb_image} alt={relNews.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                         ) : (
