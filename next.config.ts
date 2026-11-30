@@ -7,6 +7,7 @@ export default function createNextConfig(phase: string): NextConfig {
   return {
     ...(isDev ? {} : { output: "export" as const }),
 
+    trailingSlash: true,
     images: {
       unoptimized: true,
     },
