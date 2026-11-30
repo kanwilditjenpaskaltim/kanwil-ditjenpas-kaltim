@@ -46,8 +46,8 @@ export default function UPTSection() {
               membawahi 16 Unit Pelaksana Teknis yang tersebar di seluruh wilayah
               Provinsi Kalimantan Timur. Unit-unit ini meliputi Lembaga
               Pemasyarakatan (Lapas), Rumah Tahanan Negara (Rutan), Balai
-              Pemasyarakatan (Bapas), Lembaga Pembinaan Khusus Anak (LPKA), dan
-              Rumah Penyimpanan Benda Sitaan Negara (Rupbasan).
+              Pemasyarakatan (Bapas), Lembaga Pembinaan Khusus Anak (LPKA), dan 
+              Lembaga Pemasyarkatan Perempuan (LPP).
             </p>
             <Link href="/upt" className="btn-gold">
               Lihat Selengkapnya &gt;
